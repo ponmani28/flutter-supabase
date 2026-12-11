@@ -2,9 +2,9 @@
 
 ## CI
 
-GitHub Actions runs on every push and pull request. It resolves the Flutter
-workspace dependencies, analyzes all workspace packages, runs the mobile app
-tests, and builds an Android debug APK.
+GitHub Actions runs on pushes to `main` and on pull requests. It resolves the
+Flutter workspace dependencies, analyzes all workspace packages, runs the
+mobile app tests, and builds an Android debug APK.
 
 ## Android QA delivery
 
