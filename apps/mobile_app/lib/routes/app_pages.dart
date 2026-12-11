@@ -12,6 +12,8 @@ import '../signup/binding/signup_binding.dart';
 import '../signup/screen/signup_screen.dart';
 import '../splash/binding/splash_binding.dart';
 import '../splash/screen/splash_screen.dart';
+import '../health_check/binding/health_check_binding.dart';
+import '../health_check/view/health_check_view.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -22,6 +24,11 @@ class AppPages {
       name: Routes.splash,
       page: () => const SplashScreen(),
       binding: SplashBinding(),
+    ),
+    GetPage(
+      name: Routes.healthCheck,
+      page: () => const HealthCheckView(),
+      binding: HealthCheckBinding(),
     ),
     GetPage(
       name: Routes.login,

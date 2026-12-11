@@ -3,9 +3,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:monorepo_core/core.dart';
+import 'package:monorepo_ui/theme/app_theme.dart';
 
 import 'core/app_logger.dart';
-import 'core/supabase_config.dart';
 import 'routes/app_pages.dart';
 
 Future<void> main() async {
@@ -25,10 +26,12 @@ Future<void> main() async {
     return true;
   };
 
-  await Supabase.initialize(
-    url: SupabaseConfig.url,
-    publishableKey: SupabaseConfig.publishableKey,
-  );
+  if (SupabaseConfig.isConfigured) {
+    await Supabase.initialize(
+      url: SupabaseConfig.url,
+      publishableKey: SupabaseConfig.publishableKey,
+    );
+  }
 
   runApp(const MyApp());
 }
@@ -41,10 +44,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Supabase Auth',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3ECF8E)),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
       initialRoute: AppPages.initial,
       getPages: AppPages.routes,
     );

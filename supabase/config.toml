@@ -1,0 +1,5 @@
+project_id = "supabase-app-monorepo"
+
+[api]
+enabled = true
+port = 54321
