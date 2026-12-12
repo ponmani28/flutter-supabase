@@ -54,18 +54,22 @@ jobs:
             else
               build_status=$?
             fi
-
             cat "$log_file"
             if ! grep -Eq 'Received status code (429|5[0-9][0-9])|Too Many Requests|Connection timed out|Read timed out|UnknownHostException|Connection reset' "$log_file"; then
               exit "$build_status"
             fi
-
             if [ "$attempt" -eq 3 ]; then
               echo "::error::Android build exhausted retries for a transient dependency/network error."
               exit "$build_status"
             fi
-
             delay=$((attempt * 15))
             echo "Transient dependency/network error; retrying in ${delay}s."
             sleep "$delay"
           done
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: apps/mobile_app/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
